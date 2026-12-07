@@ -1,0 +1,17 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="org.sisyphus.app.next" android:versionCode="10" android:versionName="2.9">
+    <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="36" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <application android:enableOnBackInvokedCallback="true" android:allowBackup="false" android:label="Sisyphus"
+        android:icon="@mipmap/sisyphus_launcher"
+        android:networkSecurityConfig="@xml/network_security"
+        android:theme="@style/SisyphusWindow">
+        <activity android:name="org.sisyphus.app.NextActivity" android:exported="true"
+            android:configChanges="orientation|screenSize|keyboardHidden|uiMode">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+</manifest>

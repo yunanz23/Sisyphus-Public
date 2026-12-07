@@ -1,0 +1,1 @@
+ALTER TABLE study_records ADD COLUMN revision TEXT NOT NULL DEFAULT '';

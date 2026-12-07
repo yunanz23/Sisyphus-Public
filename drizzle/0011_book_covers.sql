@@ -1,0 +1,3 @@
+CREATE TABLE IF NOT EXISTS book_covers (
+ id TEXT PRIMARY KEY, media TEXT NOT NULL, data TEXT NOT NULL
+);

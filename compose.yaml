@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      STUDY_PASSWORD_FILE: /run/secrets/study_password
+    secrets:
+      - study_password
+    volumes:
+      - study_data:/data
+    stop_grace_period: 60s
+    security_opt:
+      - no-new-privileges:true
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      STUDY_DOMAIN: ${STUDY_DOMAIN:?Set STUDY_DOMAIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+secrets:
+  study_password:
+    file: ./study-password.txt
+volumes:
+  study_data:
+  caddy_data:
+  caddy_config:
